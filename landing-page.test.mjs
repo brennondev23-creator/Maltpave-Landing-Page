@@ -5,24 +5,25 @@ import test from "node:test";
 const root = new URL(".", import.meta.url);
 const readSiteFile = (name) => readFile(new URL(name, root), "utf8");
 
-test("landing page identifies MaltPave Bot and links enquiries to the provided WhatsApp number", async () => {
+test("single landing page directs visitors to the MaltPave Bot WhatsApp number", async () => {
   const html = await readSiteFile("index.html");
 
-  assert.match(html, /<title>MaltPave Bot \| Start your project enquiry<\/title>/);
-  assert.match(html, /paving or construction/);
+  assert.match(html, /<title>MaltPave Bot \| Chat on WhatsApp<\/title>/);
+  assert.match(html, /Chat with MaltPave Bot on WhatsApp about your paving or construction enquiry/);
   assert.match(html, /wa\.me\/263790886944/);
-  assert.match(html, /href="tel:\+263790886944"/);
+  assert.match(html, /\+263 790 886 944/);
+  assert.doesNotMatch(html, /What we help with|How it works|Paving enquiries|Construction enquiries/);
   assert.match(html, /name="viewport"/);
 });
 
-test("landing page references local assets and responsive styling", async () => {
+test("landing page uses local brand assets and responsive, reduced-motion styles", async () => {
   const html = await readSiteFile("index.html");
   const css = await readSiteFile("styles.css");
 
   assert.match(html, /assets\/maltpave-logo\.png/);
   assert.match(html, /assets\/roadwork\.jpg/);
-  assert.match(html, /aria-label="Main navigation"/);
-  assert.match(css, /@media \(max-width: 720px\)/);
+  assert.match(html, /aria-label="Open WhatsApp chat with MaltPave Bot at \+263 790 886 944"/);
+  assert.match(css, /@media \(max-width: 760px\)/);
   assert.match(css, /@media \(prefers-reduced-motion: reduce\)/);
 
   await Promise.all([
